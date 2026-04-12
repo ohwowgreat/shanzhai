@@ -213,6 +213,12 @@ const CSS = `
     font-size: 16px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    text-align: left;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    border: none;
   }
 
   .sr-only {
@@ -298,24 +304,28 @@ function Nav({ sections, activeSection }) {
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
       background: "rgba(247,245,240,0.92)", backdropFilter: "blur(8px)",
       borderBottom: "0.5px solid var(--border)",
-      display: "flex", alignItems: "center", justifyContent: "space-between",
       padding: "0 1.5rem", height: 52,
     }}>
-      <span style={{ fontSize: 13, fontWeight: 500, letterSpacing: "0.04em" }}>
-        Shanzhai <span style={{ color: "var(--text-faint)", fontWeight: 300 }}>山寨</span>
-      </span>
-      <div style={{ display: "flex", gap: 4 }}>
-        {sections.map(s => (
-          <button key={s.id} onClick={() => scroll(s.id)} style={{
-            background: "none", border: "none", padding: "6px 10px",
-            fontSize: 12, color: activeSection === s.id ? "var(--accent)" : "var(--text-faint)",
-            fontWeight: activeSection === s.id ? 500 : 400,
-            letterSpacing: "0.03em", borderRadius: 3,
-            transition: "color 0.15s",
-          }}>
-            {s.label}
-          </button>
-        ))}
+      <div style={{
+        maxWidth: "var(--max)", margin: "0 auto", height: "100%",
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+      }}>
+        <span style={{ fontSize: 13, fontWeight: 500, letterSpacing: "0.04em" }}>
+          Shanzhai <span style={{ color: "var(--text-faint)", fontWeight: 300 }}>山寨</span>
+        </span>
+        <div style={{ display: "flex", gap: 4 }}>
+          {sections.map(s => (
+            <button key={s.id} onClick={() => scroll(s.id)} style={{
+              background: "none", border: "none", padding: "6px 10px",
+              fontSize: 12, color: activeSection === s.id ? "var(--accent)" : "var(--text-faint)",
+              fontWeight: activeSection === s.id ? 500 : 400,
+              letterSpacing: "0.03em", borderRadius: 3,
+              transition: "color 0.15s",
+            }}>
+              {s.label}
+            </button>
+          ))}
+        </div>
       </div>
     </nav>
   );
