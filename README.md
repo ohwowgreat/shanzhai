@@ -1,16 +1,45 @@
-# React + Vite
+# Shanzhai 山寨
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive lesson microsite for Art History / Theory, built with React and Vite.
 
-Currently, two official plugins are available:
+The lesson explores the concept of *shanzhai* (山寨) — the Chinese practice of copying, adapting, and transforming existing products — as a lens for questioning Western assumptions about originality, authorship, and the value system of the art market.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What the lesson covers
 
-## React Compiler
+Seven sequential sections guide students through the material:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Opening Question** — Students encounter the untranslatability of 山寨 into English and reflect on what that gap reveals about taken-for-granted concepts like "fake" or "knockoff."
+2. **Byung-Chul Han** — Close reading of paraphrased excerpts from *Shanzhai: Deconstruction in Chinese* (2011), with an expandable glossary and per-excerpt response fields.
+3. **Benjamin vs. Han** — A comparison of Walter Benjamin's concept of *aura* with Han's theory of transformation, including an interactive phrase-sorter activity with answer checking.
+4. **Artist Cases** — Case studies of Xu Zhen / MadeIn Company and Guan Xiao, with discussion questions and response fields.
+5. **Sorter Activity** — Students drag-and-drop statements into four categories (Original, Copy, Transformation, Unstable/Unclear) and reflect on which category resists definition.
+6. **Concept Constellation** — An SVG diagram of interconnected key concepts (originality, aura, authorship, authenticity, market value, contingency, etc.) with click-to-reveal definitions.
+7. **Final Reflection** — A synthesis writing prompt with optional sentence starters.
 
-## Expanding the ESLint configuration
+## Editing content
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+All lesson text, questions, and configuration lives in a single `LESSON_DATA` object at the top of `src/App.jsx`. No other files need to change for content edits.
+
+- Toggle sections on/off: set `visible: false` on any section object.
+- Add artist images: set the `image` property in `LESSON_DATA.artists.cases[n]` to an image path (e.g. `"/images/xu-zhen.jpg"`).
+- Edit sorter statements: modify `LESSON_DATA.activity.statements`.
+- Edit constellation nodes and connections: modify `LESSON_DATA.constellation.nodes` and `.connections`.
+
+## Tech stack
+
+- React 19
+- Vite 8
+- No external UI libraries — styling is inline CSS-in-JS with CSS custom properties
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
